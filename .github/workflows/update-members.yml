@@ -1,11 +1,11 @@
-name: Update member list from BNI
+name: Update members and speakers from BNI
 on:
   schedule:
     - cron: '17 13 * * *'   # daily, 6:17 AM Arizona time
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/update-members.mjs', '.github/workflows/update-members.yml']
+    paths: ['scripts/update-members.mjs', 'scripts/update-speakers.mjs', '.github/workflows/update-members.yml']
 permissions:
   contents: write
 jobs:
@@ -18,12 +18,15 @@ jobs:
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       - run: node scripts/update-members.mjs
+        continue-on-error: true
+      - run: node scripts/update-speakers.mjs
+        continue-on-error: true
       - name: Commit changes
         run: |
-          if git diff --quiet data/members.json; then echo "No member changes"; exit 0; fi
+          if git diff --quiet data/members.json data/speakers.json; then echo "No changes"; exit 0; fi
           git config user.name "A1 Networkers bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/members.json
-          git commit -m "Update member list from BNI"
+          git add data/members.json data/speakers.json
+          git commit -m "Update members/speakers from BNI"
           git pull --rebase
           git push
