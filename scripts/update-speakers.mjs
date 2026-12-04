@@ -26,9 +26,9 @@ const found = rows.map((r) => ({ date: iso(r.date), name: r.name.replace(/\s+/g,
 if (!found.length) { console.log('No upcoming speakers listed on BNI; not changing anything.'); process.exit(0); }
 
 const old = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-const last = found.map((s) => s.date).sort().at(-1);
-// Keep past entries, and future entries beyond what BNI lists; BNI is the source for dates it covers.
-const kept = old.speakers.filter((s) => s.date < todayAZ || s.date > last);
+const dates = found.map((s) => s.date).sort(); const first = dates[0]; const last = dates.at(-1);
+// Keep entries before and after the dates BNI lists; BNI is the source for the dates it covers.
+const kept = old.speakers.filter((s) => s.date < first || s.date > last);
 const speakers = [...kept, ...found].sort((a, b) => a.date.localeCompare(b.date));
 const key = (ss) => JSON.stringify(ss.map((s) => [s.date, s.name]));
 if (key(old.speakers.slice().sort((a, b) => a.date.localeCompare(b.date))) === key(speakers)) { console.log(`No speaker changes (${found.map((s) => `${s.date} ${s.name}`).join('; ')}).`); process.exit(0); }
