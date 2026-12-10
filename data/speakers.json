@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-09",
   "source": "BNI Arizona chapter page (Chapter Speakers), plus earlier meeting slides",
   "speakers": [
     {
@@ -25,6 +25,10 @@
     {
       "date": "2026-12-17",
       "name": "Tom Adkins"
+    },
+    {
+      "date": "2027-01-07",
+      "name": "Christopher Reinhard"
     }
   ]
 }
