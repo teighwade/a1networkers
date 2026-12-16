@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-15",
   "source": "BNI Arizona chapter page (Chapter Speakers), plus earlier meeting slides",
   "speakers": [
     {
@@ -29,6 +29,10 @@
     {
       "date": "2027-01-07",
       "name": "Christopher Reinhard"
+    },
+    {
+      "date": "2027-01-14",
+      "name": "Ben LeMere"
     }
   ]
 }
