@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-30",
   "source": "BNI Arizona chapter page (Chapter Speakers), plus earlier meeting slides",
   "speakers": [
     {
@@ -33,6 +33,10 @@
     {
       "date": "2027-01-14",
       "name": "Ben LeMere"
+    },
+    {
+      "date": "2027-01-28",
+      "name": "Rodrigo Navarrete"
     }
   ]
 }
